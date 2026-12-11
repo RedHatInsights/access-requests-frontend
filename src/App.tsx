@@ -3,13 +3,14 @@ import { Bullseye, Spinner } from '@patternfly/react-core';
 import ErroReducerCatcher from './Components/ErrorReducerCatcher';
 import useUserData from './Hooks/useUserData';
 import Routing from './Routing';
-import { IntlMessagesProvider, useChromeLocale } from './shared/i18n';
+import { useChromeLocale } from '@redhat-cloud-services/frontend-components/useChromeLocale';
+import { IntlMessagesProvider } from './shared/i18n';
 
 import './index.css';
 
 const App: React.FC = () => {
   const userData = useUserData();
-  const locale = useChromeLocale();
+  const locale = useChromeLocale() ?? 'en';
 
   if (!userData.ready) {
     return (
